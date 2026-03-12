@@ -12,8 +12,10 @@
     />
   </head>
   <body>
-    <div class="announcement-banner">
-    📢 Activity registration is open until the end of the month. Don't lose your spot!
+    <div id="announcement-banner" class="announcement-banner hidden" role="region" aria-label="Announcements">
+      <div id="announcement-text"></div>
+      <button id="announcement-prev" class="announcement-nav" aria-label="Previous announcement">&#8249;</button>
+      <button id="announcement-next" class="announcement-nav" aria-label="Next announcement">&#8250;</button>
     </div>
     <header>
       <h1>Mergington High School</h1>
@@ -134,6 +136,49 @@
           <button type="submit">Login</button>
         </form>
         <div id="login-message" class="hidden message"></div>
+      </div>
+    </div>
+
+    <!-- Announcements Management Modal -->
+    <div id="announcements-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="announcements-modal-title">
+      <div class="modal-content announcements-modal-content">
+        <button class="close-announcements-modal" aria-label="Close announcements dialog">&times;</button>
+        <h3 id="announcements-modal-title">📢 Manage Announcements</h3>
+
+        <div id="announcements-list-container">
+          <div id="announcements-list">
+            <p class="loading-text">Loading announcements...</p>
+          </div>
+          <button id="add-announcement-button" class="add-announcement-btn">
+            <span>＋</span> New Announcement
+          </button>
+        </div>
+
+        <div id="announcement-form-container" class="hidden">
+          <h4 id="announcement-form-title">New Announcement</h4>
+          <form id="announcement-form">
+            <div class="form-group">
+              <label for="ann-message">Message <span class="required">*</span></label>
+              <textarea id="ann-message" rows="3" required placeholder="Enter the announcement message..." maxlength="500"></textarea>
+              <div class="char-count"><span id="ann-char-count">0</span>/500</div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ann-start-date">Start Date <span class="optional">(optional)</span></label>
+                <input type="date" id="ann-start-date" />
+              </div>
+              <div class="form-group">
+                <label for="ann-expires-at">Expiration Date <span class="required">*</span></label>
+                <input type="date" id="ann-expires-at" required />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" id="cancel-announcement-form" class="btn-secondary">Cancel</button>
+              <button type="submit" id="save-announcement-button" class="btn-primary">Save Announcement</button>
+            </div>
+          </form>
+          <div id="announcement-form-message" class="hidden message"></div>
+        </div>
       </div>
     </div>
 
